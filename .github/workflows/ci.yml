@@ -1,0 +1,25 @@
+name: HTML CI Check
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  html-check:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Check HTML file exists
+      run: |
+        if [ -f index.html ]; then
+          echo "HTML file exists ✅"
+        else
+          echo "HTML file missing ❌"
+          exit 1
+        fi
+
+    - name: Display HTML content
+      run: cat index.html
